@@ -19,7 +19,7 @@ function iniciarSite() {
     criarGrafico()
 }
 
-const carouselContainer = document.getElementById("carousel-container");
+/* const carouselContainer = document.getElementById("carousel-container");
 if (carouselContainer) {
     const banners = [
         {
@@ -86,7 +86,7 @@ if (carouselContainer) {
             }
         });
     });
-}
+} */
 
 //Página detalhes
 const imagemAlbum = document.getElementById("album-image");
@@ -145,13 +145,15 @@ function criarCards(listaAlbums) {
                     <p class="card-text">
                         ${album.banda}
                     </p>
-                    <button
+                    <button 
+                        type="button"
                         class="btn-favorito"
                         data-id="${index}"
                         title="Adicionar aos favoritos">
                         ♡
                     </button>
                     <button
+                        type="button"
                         class="btn btn-danger mt-auto btn-detalhes"
                         data-id="${albums.indexOf(album)}">
                         Ver Detalhes
@@ -179,7 +181,9 @@ function criarCards(listaAlbums) {
         botao.textContent = "♥";
     }
 
-    botao.addEventListener("click", async () => {
+    botao.addEventListener("click", async (event) => {
+        event.preventDefault()
+        event.stopPropagation()
         let favoritos = usuarioLogado.favoritos || [];
         if (favoritos.includes(album.id)) {
             favoritos = favoritos.filter(id => id !== album.id);
@@ -191,13 +195,8 @@ function criarCards(listaAlbums) {
             botao.textContent = "♥";
         }
         usuarioLogado.favoritos = favoritos;
-        // Atualiza a sessão
-        sessionStorage.setItem(
-            "usuarioLogado",
-            JSON.stringify(usuarioLogado)
-        );
-
-        // Atualiza o JSON Server
+    
+        sessionStorage.setItem("usuarioLogado",JSON.stringify(usuarioLogado));
         await fetch(
             `http://localhost:3000/usuarios/${usuarioLogado.id}`,
             {

@@ -12,28 +12,85 @@ body {
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
 }
 
-.navbar {
-    border-bottom: 1px solid #92007c98;
-    padding: 15px 20px;
-    color: white
+header {
+    height: 110px;
 }
 
-.navbar-brand,
-.navbar .nav-link,
-.navbar-toggler {
-    color: white !important;
-}
+#nav {
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    z-index: 1000;
 
-.navbar .nav-link {
-    border-radius: 10px;
+    padding: 15px 48px;
+
+    
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid #92007b;
     transition: 0.3s;
-    font-size: x-large;
-    color: white;
 }
 
-.navbar .nav-link:hover {
-    background: #92007b;
-    color: #fff !important;
+
+#nav-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+
+#nav .navbar-collapse {
+    justify-content: flex-end;
+}
+
+#nav .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    margin-left: auto;
+    margin-bottom: 0;
+}
+
+
+#nav .nav-link {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: honeydew;
+    text-decoration: none;
+
+    position: relative;
+    transition: 0.3s;
+}
+
+#nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #92007b;
+    transition: width 0.3s ease-in-out;
+}
+
+#nav .nav-link:hover::after {
+    width: 100%;
+}
+
+
+#btn-menu {
+    border: 1px solid #92007b;
+    color: var(--cor-texto);
+    font-size: 1.5rem;
+}
+
+#btn-menu:focus {
+    box-shadow: none;
 }
 
 .form-control {
@@ -123,7 +180,7 @@ hr {
     padding: 15px;
 }
 
-/* Corrigindo bootstrap aplicando estilos próprios */
+
 .table {
     --bs-table-bg: #2a2a2a;
     --bs-table-striped-bg: #333333;
@@ -165,4 +222,7 @@ hr {
 .table td,
 .table th {
     border-color: #555 !important;
-}
+} 
+
+
+

@@ -1,3 +1,7 @@
+window.addEventListener("beforeunload", () => {
+    console.log("A PÁGINA ESTÁ SENDO DESCARREGADA!");
+});
+
 const container = document.getElementById("favoritos-container");
 async function mostrarFavoritos() {
     const usuarioAtual = JSON.parse(
@@ -7,10 +11,9 @@ async function mostrarFavoritos() {
         window.location.href = "login.html";
         return;
     }
-    // Busca todos os álbuns
+   
     const resposta = await fetch("http://localhost:3000/albums");
     const albums = await resposta.json();
-    // Filtra apenas os favoritos do usuário
     const favoritos = albums.filter(album =>
         usuarioAtual.favoritos &&
         usuarioAtual.favoritos.includes(album.id)
@@ -49,11 +52,13 @@ async function mostrarFavoritos() {
                         ${album.banda}
                     </p>
                     <button
+                        type="button"
                         class="btn btn-danger mb-2 btn-detalhes"
                         data-id="${album.id}">
                         Ver Detalhes
                     </button>
                     <button
+                        type="button"
                         class="btn btn-outline-light btn-remover"
                         data-id="${album.id}">
                         Remover dos Favoritos
@@ -67,23 +72,24 @@ async function mostrarFavoritos() {
 }
 
 function adicionarEventos(albums, usuarioAtual) {
-    // Ver detalhes
+
     document.querySelectorAll(".btn-detalhes")
         .forEach(botao => {
-            botao.addEventListener("click", () => {
+            botao.addEventListener("click", (event) => {
+                event.preventDefault()
                 const album = albums.find(a => a.id === botao.dataset.id);
                 localStorage.setItem("albumSelecionado", JSON.stringify(album));
                 window.location.href = "detalhes.html";
             });
         });
-    // Remover favorito
+  
     document.querySelectorAll(".btn-remover")
         .forEach(botao => {
-            botao.addEventListener("click", async () => {
+            botao.addEventListener("click", async (event) => {
+                event.preventDefault()
                 usuarioAtual.favoritos = usuarioAtual.favoritos.filter(id => id !== botao.dataset.id);
-                // Atualizando a sessão
                 sessionStorage.setItem("usuarioLogado", JSON.stringify(usuarioAtual));
-                // Atualizando o JSON Server
+              
                 const resposta = await fetch(
                     `http://localhost:3000/usuarios/${usuarioAtual.id}`,
                     {

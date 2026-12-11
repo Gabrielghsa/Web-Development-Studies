@@ -8,55 +8,72 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-md">
+    <!-- <header>
+        <nav id="nav" class="navbar navbar-expand-md">
             <div class="container-fluid">
                 <img src="logo.png" width="40" alt="Logo do site">
                 <button class="navbar-toggler" id="btn-menu" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#menuTopo">
-                    ☰ <!-- Vai aparecer quando diminuir a tela -->
+                    data-bs-target="#menuTopo">☰ 
                 </button>
-                <div class="collapse navbar-collapse" id="menuTopo">
+                <div id="nav-links" class="collapse navbar-collapse" id="menuTopo">
                     <ul class="navbar-nav ms-3">
                         <li class="nav-item" id="item-login">
-                            <a class="nav-link" href="login.html">
-                                Login
-                            </a>
+                            <a class="nav-link" href="login.html">Entrar</a>
                         </li>
                         <li class="nav-item d-none" id="item-favoritos">
-                            <a class="nav-link" href="favoritos.html">
-                                Favoritos
-                            </a>
+                            <a class="nav-link" href="favoritos.html">Favoritos</a>
                         </li>
                         <li class="nav-item d-none" id="item-cadastro">
-                            <a class="nav-link" href="crud.html">
-                                Cadastro
-                            </a>
+                            <a class="nav-link" href="crud.html">Cadastro</a>
                         </li>
                         <li class="nav-item d-none" id="item-logout">
-                            <a class="nav-link" href="#" id="btnLogout">
-                                Logout
-                            </a>
+                            <a class="nav-link" href="#" id="btnLogout">Sair</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
-    </header>
+    </header> -->
+    <header>
+    <nav id="nav" class="navbar navbar-expand-md">
+        <div class="container-fluid">
+
+            <img id="nav-logo" src="logo.png" alt="Logo do site">
+
+            <button class="navbar-toggler" id="btn-menu" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menuTopo"
+                aria-controls="menuTopo" aria-expanded="false"
+                aria-label="Abrir menu">
+                ☰
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuTopo">
+                <ul class="navbar-nav nav-links">
+                    <li class="nav-item" id="item-login">
+                        <a class="nav-link" href="login.html">Entrar</a>
+                    </li>
+
+                    <li class="nav-item d-none" id="item-favoritos">
+                        <a class="nav-link" href="favoritos.html">Favoritos</a>
+                    </li>
+
+                    <li class="nav-item d-none" id="item-cadastro">
+                        <a class="nav-link" href="crud.html">Cadastro</a>
+                    </li>
+
+                    <li class="nav-item d-none" id="item-logout">
+                        <a class="nav-link" href="#" id="btnLogout">Sair</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+</header>
     <main class="container-fluid px-4">
         <section class="banner mt-2">
-            <div id="banner-carousel" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner" id="carousel-container">
-
-                </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#banner-carousel"
-                    data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#banner-carousel"
-                    data-bs-slide="next">
-                    <span class="carousel-control-next-icon"></span>
-                </button>
+            <div id="banner__img"  data-bs-ride="carousel">
+                <img src="imgs/Banners/banner-music.jpg" alt="banner do site">
             </div>
         </section>
         <section class="container mt-4 mb-4">
@@ -95,10 +112,6 @@
                         <tr>
                             <th>Turma:</th>
                             <td>Análise e Desenvolvimento de Sistemas</td>
-                        </tr>
-                        <tr>
-                            <th>Matrícula:</th>
-                            <td>926438</td>
                         </tr>
                     </table>
                 </td>

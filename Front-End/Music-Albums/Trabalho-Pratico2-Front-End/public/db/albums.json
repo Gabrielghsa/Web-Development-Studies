@@ -6,13 +6,7 @@
       "email": "gabriel@gmail.com",
       "senha": "123456",
       "admin": true,
-      "favoritos": [
-        "_IRorJthNSY",
-        "2nEurZHpFMc",
-        "sngAvd3h0sQ",
-        "CicU2DWd5SI",
-        "nPRS82ohKNA"
-      ]
+      "favoritos": []
     },
     {
       "id": "2",
@@ -757,6 +751,31 @@
         "White Flame - 白炎 -"
       ],
       "id": "kTpuAN4iH3Q"
+    },
+    {
+      "nome": "Radical Optimism",
+      "banda": "Dua Lipa",
+      "genero": "Pop",
+      "ano": 2024,
+      "gravadora": "Warner Records",
+      "vendas": "309.000",
+      "maiorSucesso": "Training Season",
+      "imagem": "https://upload.wikimedia.org/wikipedia/en/f/fa/Dua_Lipa_-_Radical_Optimism.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "banner": "",
+      "musicas": [
+        "End Of An Era",
+        "Houdini",
+        "Training Season",
+        "These Walls",
+        "Whatcha Doing",
+        "French Exit",
+        "Illusion",
+        "Falling Forever",
+        "Anything For Love",
+        "Maria",
+        "Happy For You"
+      ],
+      "id": "9sf6xlz"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

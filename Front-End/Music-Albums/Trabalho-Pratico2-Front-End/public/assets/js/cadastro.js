@@ -12,10 +12,7 @@ formCadastro.addEventListener("submit", async (event) => {
         return;
     }
     try {
-        // Verificando se o e-mail já existe
-        const resposta = await fetch(
-            `http://localhost:3000/usuarios?email=${email}`
-        );
+        const resposta = await fetch(`http://localhost:3000/usuarios?email=${email}`);
         const usuarios = await resposta.json();
         if (usuarios.length > 0) {
             alert("Este e-mail já está cadastrado.");
